@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B0D14"><title>Aether</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="backdrop" aria-hidden="true"></div><div id="dropveil" class="dropveil">Déposer le jeu ici <span>EXE · LNK</span></div>
+  <div class="app-shell">
+    <aside class="sidebar glass">
+      <div class="brand pywebview-drag-region"><img src="aether-logo.svg" alt="Logo Aether"><span>AETHER</span></div>
+      <div class="nav-caption">BIBLIOTHÈQUE</div>
+      <nav id="library-nav">
+        <button class="nav-item active" data-filter="all"><i data-icon="grid"></i><span>Tous les jeux</span><b id="count-all">0</b></button>
+        <button class="nav-item" data-filter="favorites"><i data-icon="star"></i><span>Favoris</span><b id="count-favorites">0</b></button>
+        <button class="nav-item" data-filter="recent"><i data-icon="clock"></i><span>Récents</span></button>
+      </nav>
+      <div class="nav-caption platform-caption">PLATEFORMES</div><nav id="platform-nav"></nav>
+      <div class="sidebar-bottom">
+        <button id="scan" class="subtle-button"><i data-icon="scan"></i>Scanner Steam / Epic</button>
+        <button id="settings-open" class="nav-item settings-link"><i data-icon="settings"></i><span>Paramètres</span></button>
+        <button id="add-game" class="add-button"><i data-icon="plus"></i>Ajouter un jeu</button>
+        <div class="sidebar-foot"><span class="online-dot"></span>Bibliothèque locale</div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar pywebview-drag-region">
+        <div class="search-wrap"><i data-icon="search"></i><input id="search" type="search" placeholder="Rechercher un jeu…" autocomplete="off"><kbd>Ctrl K</kbd></div>
+        <div class="top-actions no-drag">
+          <label class="sort-wrap"><i data-icon="sort"></i><select id="sort"><option value="name">Titre A à Z</option><option value="playtime">Temps de jeu</option><option value="recent">Dernière session</option></select></label>
+          <div class="view-switch"><button class="selected" data-view="grid" aria-label="Grille"><i data-icon="grid"></i></button><button data-view="list" aria-label="Liste"><i data-icon="list"></i></button></div>
+          <div class="window-controls"><button id="win-min" aria-label="Réduire">−</button><button id="win-max" aria-label="Agrandir">□</button><button id="win-close" class="close" aria-label="Fermer">×</button></div>
+        </div>
+      </header>
+
+      <section id="hero" class="hero glass">
+        <div class="hero-backdrop"></div><div class="hero-shade"></div>
+        <div id="hero-content" class="hero-content"></div>
+        <div id="hero-empty" class="hero-empty hidden"><div class="hero-empty-mark"><img src="aether-logo.svg" alt=""></div><p class="eyebrow">VOTRE UNIVERS DE JEU</p><h1>Une bibliothèque.<br><em>Tous vos mondes.</em></h1><p class="hero-copy">Rassemblez vos jeux au même endroit et partez à l’aventure.</p><button class="primary-button" id="hero-add"><i data-icon="plus"></i>Ajouter votre premier jeu</button></div>
+        <div class="hero-foot"><span id="hero-platform" class="mono"></span><span id="hero-stat" class="mono"></span></div>
+      </section>
+
+      <section class="library-section">
+        <div class="section-heading"><div><p class="eyebrow" id="section-eyebrow">VOTRE COLLECTION</p><h2 id="section-title">Tous les jeux</h2></div><span class="result-count mono" id="result-count"></span></div>
+        <div id="library" class="library-grid"></div>
+        <div id="empty-state" class="empty-state hidden"><div class="empty-orbit"><img src="aether-logo.svg" alt=""></div><h3>Votre collection commence ici</h3><p>Ajoutez un jeu ou lancez une détection Steam et Epic.</p><button class="outline-button" id="empty-add"><i data-icon="plus"></i>Ajouter un jeu</button></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="modal-root"></div><div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
+
