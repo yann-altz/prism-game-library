@@ -1,7 +1,10 @@
 .venv/
+.tmp/
+.pip-cache/
 __pycache__/
 *.py[cod]
 build/
 dist/
 *.spec
+installer/*.exe
 
