@@ -1,5 +1,7 @@
 # Aether
 
+**Installation pas à pas :** consultez [INSTALLATION.md](INSTALLATION.md).
+
 Aether est une bibliothèque et un lanceur de jeux Windows. L’interface HTML/CSS/JavaScript s’exécute dans une fenêtre native sans bordure via pywebview; Python gère le stockage, le lancement, la détection et les dialogues de fichiers. Les données utilisateur sont toujours placées sous `%APPDATA%\Aether`, y compris quand l’application est installée dans `Program Files`.
 
 ## Architecture
