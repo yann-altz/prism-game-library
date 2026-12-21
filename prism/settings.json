@@ -1,0 +1,21 @@
+{
+  "blur": 24,
+  "panel_opacity": 55,
+  "borders": true,
+  "border_opacity": 12,
+  "radius": 14,
+  "accent_mode": "Dynamique",
+  "accent_color": "#00F0FF",
+  "theme": "Nuit Profonde",
+  "background_blur": 24,
+  "background_darkening": 55,
+  "dynamic_background": true,
+  "cover_size": "Moyen",
+  "grid_spacing": "Normal",
+  "show_title": true,
+  "show_platform": true,
+  "show_playtime": true,
+  "show_favorite": true,
+  "animations": true
+}
+
