@@ -14,8 +14,11 @@ aether/
 │   └── aether-logo.svg       # Logo Aether original
 ├── scripts/
 │   ├── make_icon.py          # Génère assets/aether.ico depuis le dessin SVG
-│   └── build_windows.ps1     # Construit dist/Aether.exe
-├── installer/Aether.iss      # Projet Inno Setup
+│   └── build_windows.ps1     # Construit installer/Aether.exe
+├── installer/
+│   ├── Aether.iss            # Projet Inno Setup
+│   ├── Aether.exe            # Créé par PyInstaller
+│   └── Aether_Setup.exe      # Créé par Inno Setup
 ├── assets/aether.ico         # Généré par make_icon.py
 ├── requirements.txt
 └── .gitignore
@@ -47,10 +50,10 @@ Dans PowerShell à la racine `aether` :
 
 ```powershell
 python scripts\make_icon.py
-python -m PyInstaller --clean --noconfirm --onefile --windowed --noconsole --name Aether --icon assets\aether.ico --add-data "web;web" --collect-all webview --collect-submodules clr_loader --hidden-import webview.platforms.winforms app.py
+python -m PyInstaller --clean --noconfirm --onefile --windowed --noconsole --name Aether --distpath installer --workpath build --icon assets\aether.ico --add-data "web;web" --collect-all webview --collect-submodules clr_loader --hidden-import webview.platforms.winforms app.py
 ```
 
-L’exécutable autonome se trouve dans `dist\Aether.exe`. `--add-data "web;web"` place les pages et le logo dans le bundle; les bibliothèques nécessaires au backend WebView sont collectées avec PyInstaller. La même construction est disponible via `scripts\build_windows.ps1`.
+L’exécutable autonome se trouve dans `installer\Aether.exe`. `--add-data "web;web"` place les pages et le logo dans le bundle; les bibliothèques nécessaires au backend WebView sont collectées avec PyInstaller. La même construction est disponible via `scripts\build_windows.ps1`.
 
 ## Créer l’installeur
 
@@ -58,11 +61,11 @@ Installez Inno Setup 6 depuis son site officiel, puis compilez l’exécutable A
 
 ```powershell
 python scripts\make_icon.py
-python -m PyInstaller --clean --noconfirm --onefile --windowed --noconsole --name Aether --icon assets\aether.ico --add-data "web;web" --collect-all webview --collect-submodules clr_loader --hidden-import webview.platforms.winforms app.py
+python -m PyInstaller --clean --noconfirm --onefile --windowed --noconsole --name Aether --distpath installer --workpath build --icon assets\aether.ico --add-data "web;web" --collect-all webview --collect-submodules clr_loader --hidden-import webview.platforms.winforms app.py
 & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" installer\Aether.iss
 ```
 
-Le résultat est `dist\Aether_Setup.exe`. L’installeur demande les droits admin, installe dans `Program Files\Aether`, crée le raccourci Menu Démarrer et propose un raccourci Bureau. La désinstallation retire le programme et la valeur de démarrage Aether; elle conserve la bibliothèque et les réglages personnels dans `%APPDATA%\Aether`.
+Le résultat est `installer\Aether_Setup.exe`; `installer\Aether.exe` reste disponible à côté. L’installeur demande les droits admin, installe dans `Program Files\Aether`, crée le raccourci Menu Démarrer et propose un raccourci Bureau. La désinstallation retire le programme et la valeur de démarrage Aether; elle conserve la bibliothèque et les réglages personnels dans `%APPDATA%\Aether`.
 
 ## Fonctionnalités
 
