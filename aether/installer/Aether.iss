@@ -11,7 +11,7 @@ AppPublisher={#AppPublisher}
 DefaultDirName={autopf}\Aether
 DefaultGroupName={#AppName}
 DisableProgramGroupPage=yes
-OutputDir=..\dist
+OutputDir=.
 OutputBaseFilename=Aether_Setup
 SetupIconFile=..\assets\aether.ico
 UninstallDisplayIcon={app}\{#AppExeName}
@@ -31,7 +31,7 @@ Name: "french"; MessagesFile: "compiler:Languages\French.isl"
 Name: "desktopicon"; Description: "Créer un raccourci sur le Bureau"; GroupDescription: "Raccourcis :"; Flags: unchecked
 
 [Files]
-Source: "..\dist\Aether.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "Aether.exe"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
 Name: "{group}\Aether"; Filename: "{app}\{#AppExeName}"
