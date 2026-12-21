@@ -125,6 +125,17 @@ class AetherAPI:
     def _find(self, game_id: str) -> dict | None:
         return next((g for g in self.games if g["id"] == game_id), None)
 
+    @staticmethod
+    def _parse_arguments(value: str) -> list[str]:
+        if os.name != "nt": return shlex.split(value)
+        import ctypes
+        argc=ctypes.c_int()
+        command=ctypes.c_wchar_p("Aether.exe "+value)
+        argv=ctypes.windll.shell32.CommandLineToArgvW(command,ctypes.byref(argc))
+        if not argv: return []
+        try: return [argv[index] for index in range(1,argc.value)]
+        finally: ctypes.windll.kernel32.LocalFree(argv)
+
     def launch_game(self, game_id: str) -> dict:
         with self.lock:
             game = self._find(game_id)
@@ -132,7 +143,7 @@ class AetherAPI:
             if game_id in self.processes: return {"ok": False, "error": "Le jeu tourne déjà."}
             target = game.get("executable", "")
             if not target or not Path(target).exists(): return {"ok": False, "error": "Choisissez un exécutable ou raccourci existant."}
-            args = shlex.split(game.get("arguments", ""), posix=False)
+            args = self._parse_arguments(game.get("arguments", ""))
             try:
                 if Path(target).suffix.lower() == ".lnk":
                     os.startfile(target)  # type: ignore[attr-defined]
